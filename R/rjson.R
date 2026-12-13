@@ -227,6 +227,15 @@ to_rjson <- function(x, attributes = FALSE) {
 #' @export
 #' @rdname to_rjson
 eval_rjson <- function(rjson) {
+  # Since R 4.7.0, one cannot create factor or ordered objects from doubles
+  # using structure(), so we call our own structure() function that does it
+  structure <- function(.Data, ...) {
+    if (any(list(...)[["class", exact = TRUE]] == "factor") &&
+        typeof(.Data) == "double")
+      storage.mode(.Data) <- "integer"
+    base::structure(.Data, ...)
+  }
+
   # Our list() manages to create list() but also new() or structure() items
   list <- function(..., Class_, Data_) {
     # If there is a "Class_" argument, create new S4 object
@@ -248,16 +257,6 @@ eval_rjson <- function(rjson) {
   # We need first to convert all '"" := ' into nothing and ':=' into '='
   rjson <- gsub('"" := ', "", rjson, fixed = TRUE)
   rjson <- gsub(":=", "=", rjson, fixed = TRUE)
-  # Since R 4.7.0, one cannot create factor or ordered objects from doubles
-  # using structure(), so we call our structure_() function that does it
-  structure_ <- function(.Data, ...) {
-    if (any(list(...)[["class", exact = TRUE]] == "factor") &&
-      typeof(.Data) == "double")
-      storage.mode(.Data) <- "integer"
-    structure(.Data, ...)
-  }
-  # Replace structure() by structure_() in the RJSON code
-  rjson <- gsub("structure(", "structure_(", rjson, fixed = TRUE)
   eval(parse(text = rjson))
 }
 
