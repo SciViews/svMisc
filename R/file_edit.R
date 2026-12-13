@@ -34,13 +34,13 @@
 #' rich, it is recommended as default text editor for `file_edit()` on Unixes.
 #'
 #' On MacOS, if the "bbedit" program exists, it is used (it is the command line
-#' program installed by BBEdit, see <http://www.barebones.com/products/>, a much
-#' more capable text editor than the default TextEdit program), otherwise, the
-#' default text editor used by MacOS is chosen (default usually to TextEdit).
-#' BBEdit can be configured to highlight and submit R code.It features also
-#' several tools that makes it a much better choice than TextEdit for
-#' `file_edit()` on MacOS. Specify "bbedit" to force using it. The default value
-#' is "textedit", the MacOS default text editor, but on R.app, and with
+#' program installed by BBEdit, see <https://www.barebones.com/products/>, a
+#' much more capable text editor than the default TextEdit program), otherwise,
+#' the default text editor used by MacOS is chosen (default usually to
+#' TextEdit). BBEdit can be configured to highlight and submit R code.It
+#' features also several tools that makes it a much better choice than TextEdit
+#' for `file_edit()` on MacOS. Specify "bbedit" to force using it. The default
+#' value is "textedit", the MacOS default text editor, but on R.app, and with
 #' `wait = FALSE`, the internal R.app editor is used instead in that case. If
 #' RStudio is run, and the editor is "textedit", "internal" or "vi", then, the
 #' RStudio internal editor is used instead. If `wait = TRUE` with an RStudio

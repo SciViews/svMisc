@@ -17,5 +17,6 @@
 ^README\.Rmd$
 ^README\.md$
 ^TODO\.md$
-data-raw
 ^.vscode$
+data-raw
+data-raw/*

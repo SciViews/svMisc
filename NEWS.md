@@ -1,3 +1,9 @@
+# svMisc 1.6.1
+
+-   Starting from R 4.7.0 `structure()` does not convert doubles into integers any more for `factor`objects. So, we use our own `structure_()` function that continues to do it in `eval_rjson()`.
+
+-   Correction of an URL in the documentation of `file_edit()`.
+
 # svMisc 1.6.0
 
 -   Functions `aka()` and `section()` are moved to svBase.

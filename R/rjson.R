@@ -238,7 +238,7 @@ eval_rjson <- function(rjson) {
       return(structure(Data_, ...))
     # otherwise, create a list
     base::list(...)
-	}
+  }
 
   # To convert RJSON data into a R object, simply evaluate it
   # Note: RJSONp objects will be evaluated correctly too
@@ -248,6 +248,16 @@ eval_rjson <- function(rjson) {
   # We need first to convert all '"" := ' into nothing and ':=' into '='
   rjson <- gsub('"" := ', "", rjson, fixed = TRUE)
   rjson <- gsub(":=", "=", rjson, fixed = TRUE)
+  # Since R 4.7.0, one cannot create factor or ordered objects from doubles
+  # using structure(), so we call our structure_() function that does it
+  structure_ <- function(.Data, ...) {
+    if (any(list(...)[["class", exact = TRUE]] == "factor") &&
+      typeof(.Data) == "double")
+      storage.mode(.Data) <- "integer"
+    structure(.Data, ...)
+  }
+  # Replace structure() by structure_() in the RJSON code
+  rjson <- gsub("structure(", "structure_(", rjson, fixed = TRUE)
   eval(parse(text = rjson))
 }
 
